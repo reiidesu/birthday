@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #1e1e2f, #3a3a6a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      max-width: 420px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    h2 {
+      margin-top: 8px;
+      font-weight: normal;
+      font-size: 18px;
+      opacity: 0.85;
+    }
+
+    .frame {
+      margin: 25px auto;
+      width: 260px;
+      height: 260px;
+      border: 6px solid #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: fade 1s ease-in-out;
+    }
+
+    @keyframes fade {
+      from { opacity: 0.3; }
+      to { opacity: 1; }
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 25px;
+      background: #ffcc70;
+      color: #222;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #ffd98e;
+    }
+
+    .footer {
+      font-size: 14px;
+      opacity: 0.7;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>🎉 Happy Birthday Mr. Febri! 🎉</h1>
+    <h2>Wish you all the best</h2>
+
+    <div class="frame">
+      <img id="slideshow" src="foto1.jpg">
+    </div>
+
+    <button onclick="playMusic()">▶ Play Music</button>
+
+    <div class="footer">
+      Semoga selalu sehat & sukses ✨
+    </div>
+  </div>
+
+  <script>
+    // slideshow
+    const photos = ["foto1.jpg", "foto2.jpg", "foto3.jpg", "foto4.jpg"];
+    let index = 0;
+    const img = document.getElementById("slideshow");
+
+    setInterval(() => {
+      index = (index + 1) % photos.length;
+      img.src = photos[index];
+    }, 2500);
+
+    // music
+    function playMusic() {
+      document.getElementById("music").play();
+    }
+  </script>
+
+</body>
+</html>
